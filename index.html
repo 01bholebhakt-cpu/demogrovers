@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grover's Gym | Elite Fitness in Katihar</title>
+    <meta name="description" content="Join Grover's Gym in Kadwa, Katihar. Best equipment, gold-medalist trainers, and steam bath facilities. Transform your body today.">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #ff3b3b; /* Aggressive Gym Red */
+            --secondary: #1a1a1a;
+            --dark: #0f0f0f;
+            --light: #f4f4f4;
+            --gold: #d4af37;
+            --text-gray: #b3b3b3;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        header {
+            background: rgba(15, 15, 15, 0.95);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light);
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        nav a:hover::after { width: 100%; }
+
+        .cta-btn {
+            padding: 0.7rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+        }
+
+        .cta-btn:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        /* --- PAGE STRUCTURE (SPA Feel) --- */
+        .page-section {
+            padding: 8rem 5% 4rem;
+            min-height: 100vh;
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOME HERO --- */
+        #home {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex; /* Flex required here for alignment */
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-gray);
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .badge {
+            text-align: center;
+        }
+        .badge i {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- ABOUT --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text .highlight {
+            color: var(--primary);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            background: var(--secondary);
+            padding: 2rem;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-box h3 { font-size: 2.5rem; color: var(--light); }
+        .stat-box p { color: var(--text-gray); font-size: 0.9rem; }
+
+        /* --- SERVICES & TRAINERS --- */
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title span { border-bottom: 3px solid var(--primary); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--secondary);
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: #252525;
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .trainer-card {
+            background: var(--secondary);
+            text-align: center;
+            padding-bottom: 1.5rem;
+        }
+        
+        .trainer-img {
+            width: 100%;
+            height: 300px;
+            background-color: #333;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        /* --- SHOP (SPECIAL AD INTEGRATION) --- */
+        .product-highlight {
+            background: linear-gradient(45deg, #1a1a1a, #000);
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            padding: 3rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .product-img {
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .product-info h3 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin: 1rem 0;
+            display: block;
+        }
+
+        /* --- CONTACT --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info-box {
+            background: var(--secondary);
+            padding: 2rem;
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            filter: grayscale(100%) invert(92%) contrast(83%);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            padding: 2rem 5%;
+            text-align: center;
+            color: var(--text-gray);
+            border-top: 1px solid #333;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover { color: var(--primary); }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-grid, .contact-wrapper, .product-highlight { grid-template-columns: 1fr; }
+            nav { display: none; } /* Simplified for demo, normally add hamburger */
+            header { justify-content: center; }
+            .mobile-nav-toggle { display: block; position: absolute; right: 20px; font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">GROVER'S <span>GYM</span></div>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showPage('home')" class="active">Home</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('services')">Training</a></li>
+                <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/message/UFVYP5GM4XAHA1" target="_blank" class="cta-btn"><i class="fab fa-whatsapp"></i> Join Now</a>
+    </header>
+
+    <!-- PAGE 1: HOME -->
+    <section id="home" class="page-section active" style="display: flex;">
+        <div class="hero-content">
+            <h4>Welcome to Katihar's Finest</h4>
+            <h1>BUILD YOUR <span style="color:var(--primary)">LEGACY</span></h1>
+            <p>Premium Equipment • Expert Training • Hardcore Atmosphere</p>
+            <div style="margin-top: 2rem;">
+                <a href="#" onclick="showPage('contact')" class="cta-btn" style="font-size: 1.2rem; padding: 1rem 2rem;">START FREE TRIAL</a>
+            </div>
+            
+            <div class="hero-badges">
+                <div class="badge">
+                    <i class="fas fa-medal"></i>
+                    <p>Gold Medal Trainers</p>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-dumbbell"></i>
+                    <p>Imported Gear</p>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-clock"></i>
+                    <p>5:30 AM - 10:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: ABOUT -->
+    <section id="about" class="page-section">
+        <div class="about-grid">
+            <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gym Interior" style="width:100%; border-radius: 5px;">
+            <div class="about-text">
+                <h2>THE <span class="highlight">GROVER</span> STANDARD</h2>
+                <p>Located in the heart of Kadwa, Katihar, Grover's Gym isn't just a place to sweat—it's a sanctuary for transformation. We are known as the "Fancy Gym" of the city for a reason: we refuse to compromise on quality.</p>
+                <br>
+                <p>Whether you are prepping for a competition or just starting your fitness journey, our facility at Shiv Mandir Chowk offers the perfect blend of hardcore iron and modern amenities like Steam Baths and premium cardio stations.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <h3>500+</h3>
+                        <p>Happy Members</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>100%</h3>
+                        <p>Results Driven</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: SERVICES -->
+    <section id="services" class="page-section">
+        <h2 class="section-title"><span>OUR EXPERTISE</span></h2>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-dumbbell"></i>
+                <h3>Strength Training</h3>
+                <p>Heavy duty squat racks, deadlift platforms, and dumbbells up to 50kg for serious lifters.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Cardio & Steam</h3>
+                <p>Burn fat with our modern treadmills and recover in our exclusive steam bath facility.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-user-ninja"></i>
+                <h3>Personal Training</h3>
+                <p>Train with experts like <strong>Amit Ranjan Singh</strong> (Gold Medalist) for guaranteed results.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top:4rem;"><span>MEET THE TEAM</span></h2>
+        <div class="services-grid">
+            <div class="trainer-card">
+                <!-- Placeholder for actual trainer image -->
+                <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="trainer-img" alt="Trainer">
+                <h3>Amit Ranjan Singh</h3>
+                <p style="color:var(--primary)">Head Coach</p>
+                <p>State Gold Medalist</p>
+            </div>
+            <div class="trainer-card">
+                <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="trainer-img" alt="Trainer">
+                <h3>Expert Staff</h3>
+                <p style="color:var(--primary)">Fitness Consultants</p>
+                <p>Certified Nutritionists</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: SHOP -->
+    <section id="shop" class="page-section">
+        <h2 class="section-title"><span>GROVER'S GEAR</span></h2>
+        <p style="text-align:center; color:var(--text-gray); margin-bottom: 2rem;">Curated selection of best-in-class grooming and fitness accessories.</p>
+
+        <!-- SPECIAL AD INTEGRATION -->
+        <div class="product-highlight">
+            <img src="https://theapnastore.online/cdn/shop/files/1_f4f107ce-1311-4475-9610-85f29918073b.jpg?v=1704283857&width=1445" alt="Trimmer" class="product-img">
+            <div class="product-info">
+                <span style="background:var(--primary); padding: 5px 10px; font-size: 0.8rem; border-radius: 4px;">RECOMMENDED</span>
+                <h3>Professional Electric Grooming Trimmer</h3>
+                <p>Look as sharp as you train. Cordless, high-precision beard & moustache trimmer for the modern man. Essential for that aesthetic look.</p>
+                <span class="price-tag">Special Offer Available</span>
+                <a href="https://theapnastore.online/products/electric-grooming-trimmer-for-men-cordless-beard-moustache-trimmer?variant=47600381395044" target="_blank" class="cta-btn">
+                    BUY NOW <i class="fas fa-shopping-cart"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: CONTACT -->
+    <section id="contact" class="page-section">
+        <h2 class="section-title"><span>FIND US</span></h2>
+        
+        <div class="contact-wrapper">
+            <div class="contact-info-box">
+                <h3>Get In Touch</h3>
+                <p style="margin-bottom: 2rem;">Ready to transform? Visit us or drop a message.</p>
+                
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Shiv Mandir Chowk, Yagyashala Mandir Ke Pichle Wali Gali, Kadwa, Katihar, Bihar 854105</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Hours</h4>
+                        <p>Mon-Sat: 05:30 AM - 10:00 PM<br>Sunday: Closed</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <a href="https://wa.me/message/UFVYP5GM4XAHA1" target="_blank" style="color:var(--primary); text-decoration: underline;">Click to Message Us</a>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <h4>Follow Us</h4>
+                    <a href="https://www.instagram.com/_grovers__/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <!-- Embedded Google Map using coordinates provided -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3596.123456789!2d87.5722197!3d25.5362038!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39faa9b84cfddb8f%3A0x753d87ef587ed7b9!2sGrover's%20Gym!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Grover's Gym. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">Designed by Expert Developers</p>
+    </footer>
+
+    <script>
+        // Simple JavaScript for SPA (Single Page Application) feel
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+                if(page.id !== 'home') page.style.display = 'none';
+                else if(pageId !== 'home') page.style.display = 'none'; 
+            });
+
+            // Update Navigation Active State
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Show selected page
+            const selectedPage = document.getElementById(pageId);
+            selectedPage.style.display = 'block';
+            // Small timeout to allow display:block to apply before adding opacity class for animation
+            setTimeout(() => {
+                selectedPage.classList.add('active');
+                if(pageId === 'home') selectedPage.style.display = 'flex';
+            }, 10);
+            
+            // Scroll to top
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
